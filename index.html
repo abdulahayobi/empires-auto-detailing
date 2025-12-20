@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bay Area Mobile Auto Detailing | Empires Auto Detailing</title>
+  <meta name="description" content="Bay Area luxury mobile auto detailing. Express washes, interior detailing, paint correction, and full details. Serving the Bay Area & Central Valley." />
+
+  <style>
+    :root{
+      --bg:#0b0b0c;
+      --panel:#111114;
+      --panel2:#15151a;
+      --text:#ececec;
+      --muted:#b8b8b8;
+      --gold:#cfa24a;
+      --line:rgba(255,255,255,.10);
+      --shadow:0 24px 80px rgba(0,0,0,.65);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1000px 600px at 10% 10%, rgba(207,162,74,.12), transparent 55%),
+                  radial-gradient(900px 500px at 90% 20%, rgba(255,255,255,.06), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      letter-spacing:.1px;
+    }
+
+    a{color:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+    /* Top nav */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(10,10,12,.55);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex;flex-direction:column;gap:2px;line-height:1.1;
+    }
+    .brand strong{font-size:15px;letter-spacing:.18em;text-transform:uppercase}
+    .brand span{font-size:12px;color:var(--muted)}
+    .nav-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:12px 16px;
+      border-radius:999px;
+      text-decoration:none;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      white-space:nowrap;
+      font-weight:600;
+      font-size:14px;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.18)}
+    .btn.primary{background: var(--gold); color:#0b0b0c; border-color: transparent}
+    .btn.primary:hover{background: #d7b066}
+    .btn.ghost{border-color: rgba(207,162,74,.35)}
+    .btn.ghost:hover{border-color: rgba(207,162,74,.65)}
+
+    /* Hero */
+    .hero{
+      min-height: 92vh;
+      display:flex;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+      border-bottom:1px solid var(--line);
+    }
+    .hero-bg{
+      position:absolute; inset:0;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.52) 40%, rgba(0,0,0,.25) 70%, rgba(0,0,0,.18) 100%),
+        url("assets/hero.jpg");
+      background-size: cover;
+      background-position:center;
+      transform: scale(1.03);
+      filter: contrast(1.05) saturate(1.05);
+    }
+    .hero::after{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(600px 300px at 15% 35%, rgba(207,162,74,.20), transparent 60%);
+      pointer-events:none;
+    }
+    .hero-content{
+      position:relative;
+      padding:72px 0;
+    }
+    .kicker{
+      display:inline-flex;gap:10px;align-items:center;
+      padding:8px 12px;
+      border:1px solid rgba(207,162,74,.35);
+      background: rgba(207,162,74,.08);
+      border-radius:999px;
+      color: #f2e6cf;
+      font-weight:700;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:12px;
+    }
+    h1{
+      margin:18px 0 10px;
+      font-size: clamp(34px, 4.3vw, 58px);
+      line-height:1.08;
+      letter-spacing:-.02em;
+    }
+    .subhead{
+      font-size: clamp(16px, 1.55vw, 20px);
+      color: rgba(255,255,255,.88);
+      margin:0 0 10px;
+      max-width: 720px;
+    }
+    .support{
+      color: rgba(255,255,255,.78);
+      max-width: 720px;
+      margin: 0 0 22px;
+    }
+    .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 14px}
+    .trust-row{
+      display:flex; gap:18px; flex-wrap:wrap;
+      color: rgba(255,255,255,.78);
+      font-size:13px;
+      margin-top:10px;
+    }
+    .trust-row span{display:inline-flex;gap:8px;align-items:center}
+    .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+
+    .fineprint{
+      color: rgba(255,255,255,.70);
+      font-size:13px;
+      margin-top:10px;
+    }
+
+    /* Sections */
+    section{padding:70px 0}
+    .section-title{
+      display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;
+      margin-bottom:22px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: clamp(22px, 2.1vw, 30px);
+      letter-spacing:-.01em;
+    }
+    .section-title p{margin:0;color:var(--muted);max-width:720px}
+
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:18px;
+    }
+    .card{
+      padding:18px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+    }
+    .card strong{display:block;margin-bottom:6px}
+    .muted{color:var(--muted)}
+
+    /* Audience */
+    .aud .card{grid-column: span 6}
+    @media (min-width: 900px){
+      .aud .card{grid-column: span 4}
+    }
+
+    /* Services */
+    .services .service{grid-column: span 12; overflow:hidden}
+    @media (min-width: 900px){
+      .services .service{grid-column: span 6}
+    }
+    .service{
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      min-height: 220px;
+    }
+    .service-top{
+      padding:18px 18px 14px;
+      border-bottom:1px solid var(--line);
+      display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+    }
+    .service-top h3{margin:0;font-size:18px}
+    .tag{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(207,162,74,.30);
+      background: rgba(207,162,74,.08);
+      color:#f2e6cf;
+      white-space:nowrap;
+    }
+    .service-body{padding:16px 18px 18px}
+    .bullets{margin:10px 0 0; padding-left: 18px; color: rgba(255,255,255,.84)}
+    .price{
+      margin-top:12px;
+      display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+      padding-top:12px;
+      border-top:1px dashed rgba(255,255,255,.16);
+      color: rgba(255,255,255,.88);
+      font-weight:700;
+    }
+    .highlight{
+      color: var(--gold);
+      font-weight:800;
+      margin-top:10px;
+    }
+
+    /* Addons */
+    .addons ul{margin:0; padding-left:18px}
+    .addons li{margin:8px 0}
+    .note{
+      margin-top:12px;
+      color: rgba(255,255,255,.70);
+      font-size:13px;
+    }
+
+    /* How it works */
+    .how ol{margin:0; padding-left:18px}
+    .how li{margin:10px 0}
+
+    /* Quote */
+    form{
+      display:grid; gap:12px;
+      grid-template-columns: repeat(12, 1fr);
+      margin-top: 12px;
+    }
+    input, select, textarea{
+      grid-column: span 12;
+      background: rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius: 14px;
+      padding:12px 12px;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    input::placeholder, textarea::placeholder{color: rgba(255,255,255,.55)}
+    input:focus, select:focus, textarea:focus{border-color: rgba(207,162,74,.55)}
+    @media (min-width: 900px){
+      .col-6{grid-column: span 6}
+      .col-4{grid-column: span 4}
+    }
+    .form-actions{grid-column: span 12; display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+    .form-help{color: rgba(255,255,255,.70); font-size:13px}
+
+    /* Footer */
+    footer{
+      padding:34px 0;
+      border-top:1px solid var(--line);
+      background: rgba(0,0,0,.35);
+      color: rgba(255,255,255,.72);
+      text-align:center;
+    }
+
+    /* Small tweaks */
+    .divider{
+      height:1px;background:var(--line);
+      margin: 10px 0 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <strong>Empires Auto Detailing</strong>
+        <span>Bay Area & Central Valley · Mobile Vehicle Care</span>
+      </div>
+      <div class="nav-actions">
+        <a class="btn ghost" href="#services">Services</a>
+        <a class="btn ghost" href="#addons">Add-Ons</a>
+        <a class="btn ghost" href="#quote">Quick Quote</a>
+        <a class="btn primary" href="tel:19255053033">Call/Text (925) 505-3033</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <div class="kicker">Bay Area Trusted · Fully Mobile · Same-Day Available</div>
+      <h1>Bay Area Mobile Auto Detailing — Done Right</h1>
+      <p class="subhead">
+        Luxury-level care for every vehicle.<br />
+        Serving the Bay Area & Central Valley, California.
+      </p>
+      <p class="support">
+        Professional mobile auto detailing brought directly to you — fully equipped with water and power,
+        transparent pricing, and work that speaks for itself.
+      </p>
+
+      <div class="hero-ctas">
+        <a class="btn primary" href="tel:19255053033">Call or Text (925) 505-3033</a>
+        <a class="btn" href="#quote">Get a Quick Quote</a>
+      </div>
+
+      <div class="trust-row">
+        <span><i class="dot"></i> Services starting at $119</span>
+        <span><i class="dot"></i> Minimum service $179 within 25 miles</span>
+        <span><i class="dot"></i> Open 7 Days · 7AM–7PM</span>
+      </div>
+
+      <p class="fineprint">
+        Service beyond 25 miles may include a travel fee. All pricing is confirmed before booking.
+      </p>
+    </div>
+  </header>
+
+  <!-- POSITIONING -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <h2>Luxury Care — Without the Luxury Attitude</h2>
+        <p>Careful work, professional tools, and respect for your vehicle — nothing more, nothing less.</p>
+      </div>
+
+      <div class="panel" style="padding:22px;">
+        <p style="margin-top:0;">
+          At Empires Auto Detailing, “luxury” doesn’t mean overpriced or exclusive. It means clean, careful results
+          delivered with a professional process and zero pressure.
+        </p>
+        <p style="margin-bottom:0;">
+          From daily drivers to luxury and classic vehicles, every service is tailored to what your vehicle actually needs.
+          We don’t rush jobs. We don’t cut corners. We don’t upsell what you don’t need.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE SERVE -->
+  <section class="aud" style="background: rgba(255,255,255,.02); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="section-title">
+        <h2>Built for Real Bay Area Vehicles</h2>
+        <p>Daily drivers, pet owners, luxury vehicles, classics, and work trucks — all welcomed.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card"><strong>Daily Drivers</strong><span class="muted">Clean and comfortable without losing your day.</span></div>
+        <div class="card"><strong>Pet Owners & Families</strong><span class="muted">Hair, odor, and interior buildup handled properly.</span></div>
+        <div class="card"><strong>Luxury & Modern Vehicles</strong><span class="muted">Vehicle-safe methods trusted across the Bay Area.</span></div>
+        <div class="card"><strong>Classic & Older Vehicles</strong><span class="muted">Preservation-focused, non-aggressive care.</span></div>
+        <div class="card"><strong>Fleet & Work Vehicles</strong><span class="muted">Professional appearance with flexible scheduling.</span></div>
+        <div class="card"><strong>Same-Day Friendly</strong><span class="muted">Limited slots available — text to check availability.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Services & Packages</h2>
+        <p>Clear options, premium execution. Pricing confirmed before arrival based on size and condition.</p>
+      </div>
+
+      <div class="grid">
+        <div class="service panel">
+          <div class="service-top">
+            <h3>⚡ Express Wash & Clean</h3>
+            <span class="tag">Quick · Professional</span>
+          </div>
+          <div class="service-body">
+            <div class="muted">Best for maintenance cleanups and light dirt.</div>
+            <ul class="bullets">
+              <li>Hand exterior wash</li>
+              <li>Wheels & tires cleaned with light shine</li>
+              <li>Interior vacuum (front & rear)</li>
+              <li>Quick wipe-down (dash & center console)</li>
+              <li>Exterior glass cleaned</li>
+            </ul>
+            <div class="price">
+              <span>45–60 minutes</span>
+              <span>Starting at $119</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="service panel">
+          <div class="service-top">
+            <h3>🚗 Daily Driver Refresh</h3>
+            <span class="tag">Most Popular</span>
+          </div>
+          <div class="service-body">
+            <div class="muted">A clean reset for everyday vehicles.</div>
+            <ul class="bullets">
+              <li>Exterior hand wash</li>
+              <li>Wheels & tires detailed</li>
+              <li>Interior vacuum (seats, carpets, mats, trunk)</li>
+              <li>Interior wipe-down</li>
+              <li>Interior & exterior glass</li>
+            </ul>
+            <div class="price">
+              <span>1.5–2 hours</span>
+              <span>Starting at $179</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="service panel">
+          <div class="service-top">
+            <h3>🐾 Pet Owner Interior Rescue</h3>
+            <span class="tag">Hair · Odor · Buildup</span>
+          </div>
+          <div class="service-body">
+            <div class="muted">Deep interior care designed for real life.</div>
+            <ul class="bullets">
+              <li>Deep vacuum with pet-hair tools</li>
+              <li>Carpet & seat agitation</li>
+              <li>Floor mat deep cleaning</li>
+              <li>Interior wipe-down & deodorizing</li>
+              <li>Trunk cleaning</li>
+            </ul>
+            <div class="muted" style="margin-top:10px;">Light pet hair included · Heavy pet hair assessed if excessive</div>
+            <div class="price">
+              <span>2–3 hours</span>
+              <span>Starting at $219</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="service panel">
+          <div class="service-top">
+            <h3>✨ Luxury & Modern Vehicle Care</h3>
+            <span class="tag">Vehicle-Safe</span>
+          </div>
+          <div class="service-body">
+            <div class="muted">Careful work — never rushed.</div>
+            <ul class="bullets">
+              <li>Scratch-safe exterior hand wash</li>
+              <li>Wheel & tire detailing (satin finish)</li>
+              <li>Touchscreen-safe interior cleaning</li>
+              <li>Trim & surface wipe-down</li>
+              <li>Door jamb cleaning</li>
+              <li>Streak-free glass</li>
+            </ul>
+            <div class="price">
+              <span>2–3 hours</span>
+              <span>Starting at $199</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="service panel">
+          <div class="service-top">
+            <h3>🕰 Classic & Older Vehicle Preservation</h3>
+            <span class="tag">Gentle Methods</span>
+          </div>
+          <div class="service-body">
+            <div class="muted">Preservation-focused detailing for vehicles with history.</div>
+            <ul class="bullets">
+              <li>Gentle exterior hand wash</li>
+              <li>Non-abrasive interior cleaning</li>
+              <li>Leather conditioning (if applicable)</li>
+              <li>Careful trim & dash treatment</li>
+              <li>Final finishing touches</li>
+            </ul>
+            <div class="price">
+              <span>2.5–3.5 hours</span>
+              <span>Starting at $229</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="service panel">
+          <div class="service-top">
+            <h3>🚐 Fleet & Work Vehicle Reset</h3>
+            <span class="tag">Repeat-Friendly</span>
+          </div>
+          <div class="service-body">
+            <div class="muted">Professional appearance with recurring options available.</div>
+            <ul class="bullets">
+              <li>Heavy-duty interior vacuum</li>
+              <li>Hard-surface wipe-down</li>
+              <li>Floor mat cleaning</li>
+              <li>Exterior wash with wheels & tires</li>
+            </ul>
+            <div class="price">
+              <span>1.5–2.5 hours</span>
+              <span>Starting at $169</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="service panel">
+          <div class="service-top">
+            <h3>👑 Signature Full Detail</h3>
+            <span class="tag">Transformation</span>
+          </div>
+          <div class="service-body">
+            <div class="muted">Complete interior & exterior detail with finishing touches.</div>
+            <ul class="bullets">
+              <li>Deep interior cleaning</li>
+              <li>Carpet & mat attention</li>
+              <li>Exterior wash with wheels & tires</li>
+              <li>Door jambs & trunk</li>
+              <li>Final detailing touches</li>
+            </ul>
+            <div class="highlight">Includes FREE OBD2 engine health scan & battery check</div>
+            <div class="price">
+              <span>4–6 hours</span>
+              <span>Starting at $349</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD ONS -->
+  <section id="addons" class="addons" style="background: rgba(255,255,255,.02); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="section-title">
+        <h2>Optional Enhancements</h2>
+        <p>Recommended based on condition — never required.</p>
+      </div>
+
+      <div class="panel" style="padding:22px;">
+        <ul>
+          <li>Heavy pet hair removal</li>
+          <li>Interior shampoo / extraction</li>
+          <li>Headlight restoration</li>
+          <li>Rain repellent treatment</li>
+          <li><strong>Paint enhancement & correction</strong> (starting at $249, inspection required)</li>
+          <li>Engine bay cleaning</li>
+          <li>OBD2 engine health scan & battery check</li>
+          <li>Battery replacement (quoted on-site)</li>
+        </ul>
+        <div class="note">
+          Service beyond 25 miles may include a travel fee. All pricing is confirmed before booking.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <div class="container">
+      <div class="section-title">
+        <h2>How It Works</h2>
+        <p>Simple, professional, and hassle-free.</p>
+      </div>
+      <div class="panel" style="padding:22px;">
+        <ol>
+          <li>Call, text, or request a quick quote</li>
+          <li>We arrive fully equipped at your location</li>
+          <li>You enjoy a clean, refreshed vehicle</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- STANDARD -->
+  <section style="background: rgba(255,255,255,.02); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="section-title">
+        <h2>The Empires Standard</h2>
+        <p>Bay Area trusted mobile service, delivered with care.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><strong>Fully Equipped</strong><span class="muted">Water and power included. You don’t provide anything.</span></div>
+        <div class="card"><strong>Vehicle-Safe Methods</strong><span class="muted">Professional tools and products used correctly.</span></div>
+        <div class="card"><strong>Clear Pricing</strong><span class="muted">Confirmed before service based on size and condition.</span></div>
+        <div class="card"><strong>Same-Day Friendly</strong><span class="muted">Limited slots available. Text to check availability.</span></div>
+        <div class="card"><strong>No Pressure</strong><span class="muted">Upgrades explained, never pushed.</span></div>
+        <div class="card"><strong>Respectful Service</strong><span class="muted">We respect your time, property, and vehicle.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOUNDARIES -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <h2>Service Boundaries</h2>
+        <p>Professional standards that protect you and our team.</p>
+      </div>
+      <div class="panel" style="padding:22px;">
+        For safety reasons, we do not service vehicles with biohazard waste, mold, or hazardous materials.
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE AREA -->
+  <section style="background: rgba(255,255,255,.02); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="section-title">
+        <h2>Service Area</h2>
+        <p>Serving the Bay Area & Central Valley, including:</p>
+      </div>
+      <div class="panel" style="padding:22px;">
+        Livermore · Dublin · Pleasanton · San Ramon · Danville<br />
+        Tracy · Lathrop · Manteca · Modesto<br /><br />
+        <span class="muted">Within 25 miles · Minimum service $179</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK QUOTE -->
+  <section id="quote">
+    <div class="container">
+      <div class="section-title">
+        <h2>Get a Quick Quote</h2>
+        <p>Fast responses · Clear pricing · No pressure</p>
+      </div>
+
+      <div class="panel" style="padding:22px;">
+        <form onsubmit="event.preventDefault(); alert('Thanks! We will contact you shortly to confirm pricing and availability.');">
+          <input class="col-6" type="text" name="name" placeholder="Full Name" required>
+          <input class="col-6" type="tel" name="phone" placeholder="Phone Number" required>
+
+          <input class="col-6" type="text" name="city" placeholder="City (Example: Tracy, Livermore, Dublin)">
+          <select class="col-6" name="vehicleType" required>
+            <option value="" selected disabled>Vehicle Type</option>
+            <option>Sedan</option>
+            <option>SUV</option>
+            <option>Truck</option>
+            <option>XL (3-row / van)</option>
+          </select>
+
+          <select class="col-6" name="service" required>
+            <option value="" selected disabled>Service Interested In</option>
+            <option>Express Wash & Clean</option>
+            <option>Daily Driver Refresh</option>
+            <option>Pet Owner Interior Rescue</option>
+            <option>Luxury & Modern Vehicle Care</option>
+            <option>Classic & Older Vehicle Preservation</option>
+            <option>Fleet & Work Vehicle Reset</option>
+            <option>Signature Full Detail</option>
+          </select>
+
+          <select class="col-6" name="condition" required>
+            <option value="" selected disabled>Vehicle Condition</option>
+            <option>Light</option>
+            <option>Moderate</option>
+            <option>Heavy</option>
+          </select>
+
+          <select class="col-6" name="petHair" required>
+            <option value="" selected disabled>Pet Hair?</option>
+            <option>No</option>
+            <option>Yes</option>
+          </select>
+
+          <input class="col-6" type="text" name="date" placeholder="Preferred Date (Example: Today, Tomorrow, Saturday)">
+
+          <textarea name="notes" placeholder="Anything we should know? (Optional)"></textarea>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Get My Quote</button>
+            <div class="form-help">Thanks for reaching out. We’ll contact you shortly to confirm pricing and availability.</div>
+          </div>
+        </form>
+      </div>
+
+      <div class="divider"></div>
+
+      <div style="margin-top:18px; color: rgba(255,255,255,.75);">
+        <strong>Call or Text:</strong> <a href="tel:19255053033" style="color: var(--gold); text-decoration:none;">(925) 505-3033</a><br />
+        <span class="muted">Open 7 Days · 7AM–7PM · Same-Day Availability</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      Empires Auto Detailing · Bay Area & Central Valley, California<br />
+      Call/Text (925) 505-3033 · Minimum service $179 within 25 miles
+    </div>
+  </footer>
+
+</body>
+</html>
